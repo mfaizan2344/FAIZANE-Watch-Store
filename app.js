@@ -47,7 +47,7 @@ function renderReceipt(order){
  lastReceipt=order;
  const rows=order.items.map(x=>'<div class="receipt-item"><div><b>'+safeText(x.name)+'</b><small>'+x.qty+' × '+money(x.price)+'</small></div><strong>'+money(x.qty*x.price)+'</strong></div>').join('');
  $('#receiptContent').innerHTML='<div class="receipt-brand">FAIZANÉ <small>BEYOND TIME</small></div><div class="receipt-success">✓ ORDER PLACED SUCCESSFULLY</div><div class="receipt-meta"><span>Order reference</span><b>'+safeText(order.ref)+'</b><span>Date</span><b>'+safeText(order.date)+'</b></div><div class="receipt-divider"></div><h4>Customer & delivery</h4><p>'+safeText(order.customer.name)+'</p><p>'+safeText(order.customer.phone)+'</p>'+(order.customer.email?'<p>'+safeText(order.customer.email)+'</p>':'')+'<p>'+safeText(order.customer.address)+', '+safeText(order.customer.city)+'</p><div class="receipt-divider"></div><h4>Order items</h4>'+rows+'<div class="receipt-divider"></div><div class="receipt-total-row"><span>Subtotal</span><b>'+money(order.subtotal)+'</b></div><div class="receipt-total-row"><span>Delivery</span><b>'+(order.shipping===0?'FREE':money(order.shipping))+'</b></div><div class="receipt-total-row receipt-grand"><span>Total (Cash on Delivery)</span><b>'+money(order.total)+'</b></div><p class="receipt-thanks">Thank you for choosing FAIZANÉ.</p>';
- $('#receiptModal').classList.add('open');overlay.classList.add('show');
+ const receipt=$('#receiptModal');receipt.classList.add('open');receipt.style.opacity='1';receipt.style.visibility='visible';receipt.style.transform='translate(-50%,-50%) scale(1)';receipt.style.zIndex='1002';overlay.classList.add('show');overlay.style.zIndex='1000';
 }
 function downloadReceiptImage(){
  if(!lastReceipt)return;
