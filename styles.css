@@ -142,3 +142,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
 .receipt-thanks{text-align:center;font:18px var(--serif);margin:22px 0 8px!important;color:var(--gold-deep)!important}
 .receipt-note{text-align:center;color:#817665;font-size:10px;line-height:1.6}
 @media(max-width:620px){.receipt-modal{padding:18px}.receipt-meta{grid-template-columns:1fr 1.2fr}}
+
+
+/* Ensure the order receipt always appears above the checkout overlay */
+#receiptModal.modal.open{z-index:1002!important;opacity:1!important;visibility:visible!important;transform:translate(-50%,-50%) scale(1)!important;display:block!important}
+#overlay.show{z-index:1000}
