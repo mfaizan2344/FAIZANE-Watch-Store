@@ -65,7 +65,7 @@ set search_path = public, pg_temp as $$
 declare v_order public.orders%rowtype;
 begin
   select * into v_order from public.orders
-  where id = p_order_id and regexp_replace(customer_phone, '\\D', '', 'g') = regexp_replace(coalesce(p_phone,''), '\\D', '', 'g');
+  where id = p_order_id and regexp_replace(customer_phone, '[^0-9]', '', 'g') = regexp_replace(coalesce(p_phone,''), '[^0-9]', '', 'g');
   if not found then raise exception 'Order not found. Check your order reference and phone number.'; end if;
   return jsonb_build_object(
     'id',v_order.id,'order_status',v_order.order_status,'created_at',v_order.created_at,
@@ -83,7 +83,7 @@ declare v_order public.orders%rowtype;
 begin
   if p_action not in ('cancel','return') then raise exception 'Invalid request.'; end if;
   select * into v_order from public.orders
-  where id = p_order_id and regexp_replace(customer_phone, '\\D', '', 'g') = regexp_replace(coalesce(p_phone,''), '\\D', '', 'g')
+  where id = p_order_id and regexp_replace(customer_phone, '[^0-9]', '', 'g') = regexp_replace(coalesce(p_phone,''), '[^0-9]', '', 'g')
   for update;
   if not found then raise exception 'Order not found. Check your order reference and phone number.'; end if;
 
