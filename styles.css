@@ -66,3 +66,6 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
 .admin-form{background:#f6f0e4}
 .admin-table button:hover,.admin-form button:hover{background:var(--gold);color:#fff}
 @media(max-width:620px){.hero-shade{background:linear-gradient(90deg,rgba(250,247,241,.94),rgba(250,247,241,.62)),linear-gradient(0deg,rgba(250,247,241,.9),transparent 30%)}}
+
+/* Stock availability labels */
+.product-image.is-sold-out img{filter:grayscale(.72);opacity:.72}.stock-badge{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%);padding:11px 17px;background:rgba(30,26,21,.94);border:1px solid #d9c08a;color:#f7edd5;font-size:10px;font-weight:700;letter-spacing:2px;white-space:nowrap}.stock-caption{display:inline-block;margin-top:9px;color:#9f3d31;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase}.quick-add:disabled{cursor:not-allowed;opacity:1;background:#51483b;color:#fff}
